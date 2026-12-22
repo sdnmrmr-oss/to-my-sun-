@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUNS</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Space Mono, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            mono: ['"Space Mono"', 'ui-monospace', 'monospace'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070709',
+            card: '#0f0f13',
+            cardHover: '#14141a',
+            hairline: '#1f1f24',
+            bone: '#e8e4dc',
+            boneMuted: '#8c8880',
+            chrome: '#d4d8df',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #070709;
+      color: #e8e4dc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Subtle CSS Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient chrome radial glow in hero */
+    .hero-glow {
+      background:
+        radial-gradient(circle at 75% 32%, rgba(226, 232, 240, 0.14) 0%, rgba(226, 232, 240, 0.04) 24%, rgba(7, 7, 9, 0) 56%),
+        radial-gradient(circle at 20% 70%, rgba(232, 228, 220, 0.05) 0%, rgba(7, 7, 9, 0) 50%);
+    }
+
+    /* Sleek metallic chrome pill button */
+    .chrome-pill {
+      background: linear-gradient(180deg, #f4f4f6 0%, #c8ccd4 52%, #9da3ae 100%);
+      color: #070709;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 0 26px rgba(226, 232, 240, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.2s ease;
+    }
+    .chrome-pill:hover {
+      filter: brightness(1.06);
+      box-shadow:
+        0 0 36px rgba(226, 232, 240, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.2);
+    }
+    .chrome-pill:active {
+      transform: scale(0.98);
+    }
+    .chrome-pill:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    /* Secondary ghost metallic pill */
+    .ghost-pill {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(232, 228, 220, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .ghost-pill:hover {
+      border-color: rgba(232, 228, 220, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Four-point star soft glow */
+    .star-glow {
+      filter: drop-shadow(0 0 18px rgba(232, 236, 244, 0.55)) drop-shadow(0 0 42px rgba(212, 216, 223, 0.28));
+      animation: starPulse 5s ease-in-out infinite;
+    }
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.92; }
+      50% { transform: scale(1.04) rotate(2deg); opacity: 1; }
+    }
+
+    /* Option card interactive states */
+    .option-card {
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .option-card.selected {
+      border-color: rgba(232, 228, 220, 0.72);
+      background: linear-gradient(180deg, rgba(232, 228, 220, 0.09) 0%, rgba(232, 228, 220, 0.03) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Score glow on results */
+    .score-glow {
+      text-shadow: 0 0 40px rgba(232, 228, 220, 0.35), 0 0 80px rgba(212, 216, 223, 0.16);
+    }
+
+    /* Fade and shake animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    .error-shake {
+      animation: shakeError 0.35s ease;
+      border-color: rgba(220, 80, 90, 0.85) !important;
+    }
+
+    /* Custom dark scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #070709; }
+    ::-webkit-scrollbar-thumb { background: #26262e; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3c3c48; }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-bone antialiased selection:bg-bone selection:text-obsidian">
+
+  <!-- Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Minimal Sticky Top Bar -->
+  <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <button id="brand-home-btn" type="button" class="flex items-center gap-2.5 text-left group">
+        <svg class="w-4 h-4 text-bone transition-transform duration-500 group-hover:rotate-45" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+        </svg>
+        <span class="font-mono text-[11px] sm:text-xs tracking-[0.22em] uppercase text-bone">SUNS</span>
+      </button>
+
+      <div class="flex items-center gap-4 sm:gap-6">
+        <span id="header-progress" class="font-mono text-[11px] tracking-widest text-boneMuted tabular-nums hidden sm:inline">0 / 7</span>
+        <button
+          id="top-archive-btn"
+          type="button"
+          class="font-mono text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-boneMuted hover:text-bone transition-colors underline underline-offset-4 decoration-hairline hover:decoration-bone/60"
+        >
+          ARCHIVE
+        </button>
+      </div>
+    </div>
+    <!-- Subtle Progress Line -->
+    <div id="progress-track" class="w-full h-[1px] bg-hairline overflow-hidden">
+      <div id="progress-bar" class="h-full bg-bone transition-all duration-300 ease-out" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-card border border-bone/25 shadow-2xl font-mono text-xs tracking-wide text-bone flex items-center gap-2.5 max-w-[92vw]">
+    <span id="toast-dot" class="w-1.5 h-1.5 rounded-full bg-bone shrink-0"></span>
+    <span id="toast-message">Saved.</span>
+  </div>
+
+  <!-- Passcode Modal for Private Archive -->
+  <div id="passcode-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-card border border-hairline rounded-2xl p-6 sm:p-7 shadow-2xl animate-fade-up">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-boneMuted mb-1">Private Archive</p>
+          <h3 class="font-serif italic text-2xl text-bone">View Responses</h3>
+        </div>
+        <button id="close-passcode-btn" type="button" class="p-2 text-boneMuted hover:text-bone transition-colors" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p class="font-mono text-[11px] leading-relaxed text-boneMuted mb-5">Enter your access code to unlock all saved submissions and ratings.</p>
+      <form id="passcode-form" class="space-y-4">
+        <input
+          id="passcode-input"
+          type="password"
+          inputmode="numeric"
+          placeholder="••••"
+          autocomplete="off"
+          class="w-full px-4 py-3 rounded-full bg-obsidian border border-hairline text-bone text-center font-mono text-lg tracking-[0.45em] placeholder:text-boneMuted/40 focus:outline-none focus:border-bone/60 transition-colors"
+        />
+        <p id="passcode-error" class="hidden font-mono text-[11px] text-rose-400 text-center">Invalid code. Try again.</p>
+        <button type="submit" class="chrome-pill w-full py-3 rounded-full font-mono text-xs font-bold tracking-[0.2em] uppercase">
+          UNLOCK ARCHIVE
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Delete Confirmation Modal -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-card border border-hairline rounded-2xl p-6 shadow-2xl animate-fade-up">
+      <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-boneMuted mb-2">Confirm Removal</p>
+      <h3 class="font-serif italic text-2xl text-bone mb-2">Delete submission?</h3>
+      <p class="text-xs text-boneMuted leading-relaxed mb-6">This will permanently remove this record from the archive.</p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="cancel-delete-btn" type="button" class="ghost-pill px-4 py-2 rounded-full font-mono text-[11px] tracking-widest uppercase text-boneMuted hover:text-bone">
+          Cancel
+        </button>
+        <button id="confirm-delete-btn" type="button" class="px-5 py-2 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white font-mono text-[11px] tracking-widest uppercase transition-colors">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= VIEW 1: HERO + QUESTIONNAIRE ================= -->
+  <main id="main-view">
+    <!-- Hero Section -->
+    <section class="relative hero-glow border-b border-hairline overflow-hidden">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28 relative">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <div class="md:col-span-8">
+            <p class="font-mono text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-boneMuted mb-6">
+              Exhibit No. 01 &mdash; Accountability Record
+            </p>
+            <h1 class="font-serif italic uppercase text-6xl sm:text-8xl md:text-[108px] leading-[0.88] tracking-tight text-bone mb-6">
+              SUNS
+            </h1>
+            <p class="font-mono text-[11px] sm:text-xs tracking-[0.18em] uppercase text-boneMuted leading-relaxed max-w-md mb-10">
+              7 Questions. No Sugarcoating. Answer Honestly.
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+              <button
+                id="begin-btn"
+                type="button"
+                class="chrome-pill px-8 py-3.5 rounded-full font-mono text-[11px] font-bold tracking-[0.22em] uppercase inline-flex items-center gap-3"
+              >
+                <span>Begin Test</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                </svg>
+              </button>
+              <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-boneMuted/70">
+                Est. 2 Min &middot; Auto-Recorded
+              </span>
+            </div>
+          </div>
+
+          <!-- Glowing Chrome Four-Point Star Emblem -->
+          <div class="md:col-span-4 flex justify-center md:justify-end">
+            <svg class="w-32 h-32 sm:w-44 sm:h-44 star-glow" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="chromeStarGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="38%" stop-color="#d4d8df" />
+                  <stop offset="72%" stop-color="#7c8089" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#070709" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <path d="M100 6C106 68 132 94 194 100C132 106 106 132 100 194C94 132 68 106 6 100C68 94 94 68 100 6Z" fill="url(#chromeStarGrad)" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Questions Section -->
+    <section id="questions-section" class="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-10 border-b border-hairline">
+        <div>
+          <p class="font-mono text-[10px] tracking-[0.24em] uppercase text-boneMuted mb-2">Section I &mdash; Interrogation</p>
+          <h2 class="font-serif italic text-3xl sm:text-4xl text-bone">The Record</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-bone/60"></span>
+          <span id="counter-label" class="font-mono text-xs tracking-[0.18em] uppercase text-boneMuted tabular-nums">0 / 7 Answered</span>
+        </div>
+      </div>
+
+      <form id="qa-form" class="space-y-8" novalidate>
+        <div id="questions-container" class="space-y-8"></div>
+
+        <!-- Inline Error Message -->
+        <div id="form-error" class="hidden p-4 rounded-xl bg-rose-950/30 border border-rose-500/40 font-mono text-xs text-rose-200 flex items-start gap-3">
+          <span class="mt-0.5 text-rose-400">!</span>
+          <span id="form-error-text">Please answer all 7 questions before submitting.</span>
+        </div>
+
+        <!-- Final Submit Button -->
+        <div class="pt-8 border-t border-hairline flex flex-col items-center text-center gap-4">
+          <button
+            id="submit-btn"
+            type="submit"
+            class="chrome-pill w-full sm:w-auto px-10 py-4 rounded-full font-mono text-xs font-bold tracking-[0.22em] uppercase flex items-center justify-center gap-3"
+          >
+            <span id="submit-btn-text">SUBMIT &amp; SEE RATING</span>
+            <svg id="submit-btn-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+            <svg id="submit-spinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+            </svg>
+          </button>
+          <p class="font-mono text-[10px] tracking-[0.18em] uppercase text-boneMuted/70">
+            Submissions are automatically recorded upon completion.
+          </p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ================= VIEW 2: RESULTS & VERDICT ================= -->
+  <section id="results-view" class="hidden max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24 animate-fade-up">
+    <div class="relative hero-glow bg-card border border-hairline rounded-3xl p-8 sm:p-14 text-center overflow-hidden">
+      <p class="font-mono text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-boneMuted mb-6">
+        Assessment Complete // Responses Recorded
+      </p>
+
+      <div class="my-6 flex items-baseline justify-center gap-2">
+        <span id="result-score" class="font-serif italic text-8xl sm:text-9xl text-bone score-glow leading-none">9</span>
+        <span class="font-serif text-4xl sm:text-5xl text-boneMuted/70">/ 10</span>
+      </div>
+
+      <p class="font-mono text-[10px] tracking-[0.24em] uppercase text-boneMuted mb-4">Asshole Index Rating</p>
+
+      <div class="w-12 h-[1px] bg-bone/30 mx-auto my-6"></div>
+
+      <p id="result-verdict" class="font-serif italic text-2xl sm:text-3xl text-bone leading-snug max-w-xl mx-auto mb-10">
+        "All promises, no accountability. You don't want responsibility—you just want access."
+      </p>
+
+      <p class="font-mono text-[11px] tracking-[0.16em] uppercase text-boneMuted mb-8">
+        Your answers have been saved.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button
+          id="copy-results-btn"
+          type="button"
+          class="chrome-pill w-full sm:w-auto px-7 py-3.5 rounded-full font-mono text-[11px] font-bold tracking-[0.2em] uppercase inline-flex items-center justify-center gap-2"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+          </svg>
+          <span>Copy Answers</span>
+        </button>
+        <button
+          id="back-to-top-btn"
+          type="button"
+          class="ghost-pill w-full sm:w-auto px-7 py-3.5 rounded-full font-mono text-[11px] tracking-[0.2em] uppercase text-bone"
+        >
+          Return
+        </button>
+      </div>
+    </div>
+
+    <!-- Read-only Summary of Submitted Record -->
+    <div class="mt-10">
+      <p class="font-mono text-[10px] tracking-[0.24em] uppercase text-boneMuted mb-4">Submitted Transcript</p>
+      <div id="result-transcript" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW 3: PRIVATE ADMIN ARCHIVE ================= -->
+  <section id="admin-view" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-20 animate-fade-up">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-10 border-b border-hairline">
+      <div>
+        <p class="font-mono text-[10px] tracking-[0.26em] uppercase text-boneMuted mb-2">Owner Access // Unlocked</p>
+        <h2 class="font-serif italic text-4xl sm:text-5xl text-bone">Responses Archive</h2>
+      </div>
+      <button
+        id="exit-admin-btn"
+        type="button"
+        class="ghost-pill self-start sm:self-auto px-5 py-2.5 rounded-full font-mono text-[11px] tracking-[0.18em] uppercase text-bone"
+      >
+        &larr; Back
+      </button>
+    </div>
+
+    <div id="admin-loading" class="py-16 text-center font-mono text-xs tracking-[0.2em] uppercase text-boneMuted">
+      Retrieving records...
+    </div>
+
+    <div id="admin-empty" class="hidden bg-card border border-hairline rounded-2xl p-12 text-center">
+      <p class="font-serif italic text-2xl text-bone mb-2">No submissions yet.</p>
+      <p class="font-mono text-xs text-boneMuted">As soon as the test is submitted, it will appear here in real time.</p>
+    </div>
+
+    <div id="responses-list" class="space-y-8"></div>
+  </section>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="max-w-4xl mx-auto px-4 sm:px-6 py-10 mt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-boneMuted">
+      SUNS &mdash; Private Record
+    </p>
+    <button
+      id="footer-archive-btn"
+      type="button"
+      class="font-mono text-[10px] tracking-[0.22em] uppercase text-boneMuted hover:text-bone transition-colors underline underline-offset-4 decoration-hairline hover:decoration-bone/60"
+    >
+      View Responses
+    </button>
+  </footer>
+
+  <!-- Firebase + App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CONSTANTS, QUESTIONS & VERDICTS
+    // =========================================================================
+    const ADMIN_PASSCODE = "2202";
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        num: "01",
+        text: 'You swore you thought it through and have "no selfish ideas" about me changing my mind, so why did it only take a month and a half for your promises to expire the first time? What actually guarantees you aren\'t just saying what I want to hear right now?',
+        options: {
+          A: "I didn't think it through the first time—I lied to myself and you just to stay together.",
+          B: "There is no real guarantee; I'm just hoping my words are enough to convince you again.",
+          C: "Write your own answer"
+        }
+      },
+      {
+        id: 2,
+        num: "02",
+        text: 'If you\'re "still choosing me," why is the version of you that showed up lately acting completely absent? Explain how that matches the guy who came back asking for another chance.',
+        options: {
+          A: "I only put in the effort to get you back, not to actually show up afterward.",
+          B: "I'm emotionally checked out and don't actually know how to back up my words with actions.",
+          C: "Write your own answer"
+        }
+      },
+      {
+        id: 3,
+        num: "03",
+        text: "Why should I believe this isn't just another cycle where you chase me, lock me in, stop making an effort, and start acting like an asshole again?",
+        options: {
+          A: "You shouldn't—I haven't actually proven anything has changed yet.",
+          B: "Because I'm telling you this time is different, even though my actions look identical.",
+          C: "Write your own answer"
+        }
+      },
+      {
+        id: 4,
+        num: "04",
+        text: "Are you acting like this because you're desperately seeking attention, because you're turning into a dickhead just like your father, or is it both?",
+        options: {
+          A: "I'm seeking attention and acting out whenever I don't get my way.",
+          B: "I'm acting just like him and refusing to deal with it.",
+          C: "Write your own answer"
+        }
+      },
+      {
+        id: 5,
+        num: "05",
+        text: "How do I know you actually took responsibility for that thought instead of just telling me whatever gets me back?",
+        options: {
+          A: "You don't—I just said what I knew you needed to hear so you wouldn't walk away.",
+          B: "I haven't actually sat with the reality of never having kids; I'm just avoiding losing you right now.",
+          C: "Write your own answer"
+        }
+      },
+      {
+        id: 6,
+        num: "06",
+        text: "Do you actually know how to take responsibility for a major life decision, or do you just make promises in the moment and deal with the fallout later?",
+        options: {
+          A: "I make promises in the moment and panic when reality hits.",
+          B: "I don't know how to take real responsibility yet—I just wing it and hope it works out.",
+          C: "Write your own answer"
+        }
+      },
+      {
+        id: 7,
+        num: "07",
+        text: "If you still haven't figured out how to be responsible for your own word and act like it, why are you wasting my time acting like this time is any different?",
+        options: {
+          A: "Because I'm being selfish and don't want to let you go, even if I'm not ready.",
+          B: "I don't have a good reason—I'm just hoping you'll keep giving me chances anyway.",
+          C: "Write your own answer"
+        }
+      }
+    ];
+
+    const VERDICTS = {
+      10: "All talk, zero accountability. A masterclass in wasting someone's time.",
+      9: "Professional promise-breaker with a nice paragraph ready for the aftermath.",
+      8: "Still dodging responsibility like it's a full-time job.",
+      7: "Self-aware enough to know you're messing up, still too lazy to fix it.",
+      6: "Typing your own excuses doesn't actually make you accountable."
+    };
+
+    // State
+    const selections = {};
+    const customTexts = {};
+    let lastSubmitted = null;
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let appId = "suns";
+    let unsubscribeSubmissions = null;
+    let pendingDeleteId = null;
+
+    // =========================================================================
+    // 2. DOM REFERENCES
+    // =========================================================================
+    const mainView = document.getElementById("main-view");
+    const resultsView = document.getElementById("results-view");
+    const adminView = document.getElementById("admin-view");
+    const progressTrack = document.getElementById("progress-track");
+    const progressBar = document.getElementById("progress-bar");
+    const headerProgress = document.getElementById("header-progress");
+    const counterLabel = document.getElementById("counter-label");
+
+    const beginBtn = document.getElementById("begin-btn");
+    const brandHomeBtn = document.getElementById("brand-home-btn");
+    const questionsSection = document.getElementById("questions-section");
+    const questionsContainer = document.getElementById("questions-container");
+    const qaForm = document.getElementById("qa-form");
+    const formError = document.getElementById("form-error");
+    const formErrorText = document.getElementById("form-error-text");
+
+    const submitBtn = document.getElementById("submit-btn");
+    const submitBtnText = document.getElementById("submit-btn-text");
+    const submitBtnIcon = document.getElementById("submit-btn-icon");
+    const submitSpinner = document.getElementById("submit-spinner");
+
+    const resultScoreEl = document.getElementById("result-score");
+    const resultVerdictEl = document.getElementById("result-verdict");
+    const resultTranscriptEl = document.getElementById("result-transcript");
+    const copyResultsBtn = document.getElementById("copy-results-btn");
+    const backToTopBtn = document.getElementById("back-to-top-btn");
+
+    const topArchiveBtn = document.getElementById("top-archive-btn");
+    const footerArchiveBtn = document.getElementById("footer-archive-btn");
+    const exitAdminBtn = document.getElementById("exit-admin-btn");
+    const passcodeModal = document.getElementById("passcode-modal");
+    const closePasscodeBtn = document.getElementById("close-passcode-btn");
+    const passcodeForm = document.getElementById("passcode-form");
+    const passcodeInput = document.getElementById("passcode-input");
+    const passcodeError = document.getElementById("passcode-error");
+
+    const adminLoading = document.getElementById("admin-loading");
+    const adminEmpty = document.getElementById("admin-empty");
+    const responsesList = document.getElementById("responses-list");
+
+    const deleteModal = document.getElementById("delete-modal");
+    const cancelDeleteBtn = document.getElementById("cancel-delete-btn");
+    const confirmDeleteBtn = document.getElementById("confirm-delete-btn");
+
+    const toastEl = document.getElementById("toast");
+    const toastMessage = document.getElementById("toast-message");
+    const toastDot = document.getElementById("toast-dot");
+    let toastTimer = null;
+
+    // =========================================================================
+    // 3. HELPERS
+    // =========================================================================
+    function showToast(msg, isError = false) {
+      toastMessage.textContent = msg;
+      toastDot.className = `w-1.5 h-1.5 rounded-full shrink-0 ${isError ? "bg-rose-400" : "bg-bone"}`;
+      toastEl.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function copyText(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Copied to clipboard.");
+      } catch (e) {
+        showToast("Could not copy.", true);
+      }
+    }
+
+    function formatSubmissionText(sub) {
+      const dateStr = sub.clientTimestamp ? new Date(sub.clientTimestamp).toLocaleString() : "";
+      const head = `SUNS — Rating: ${sub.rating} / 10\nVerdict: "${sub.verdict}"\nDate: ${dateStr}\n${"─".repeat(48)}\n`;
+      const body = (sub.answers || [])
+        .map((a) => `\n${a.num || "0" + a.id}. ${a.question}\n→ [${a.choice}] ${a.answerText}\n`)
+        .join("");
+      return head + body;
+    }
+
+    function switchView(view) {
+      mainView.classList.add("hidden");
+      resultsView.classList.add("hidden");
+      adminView.classList.add("hidden");
+
+      if (view === "main") {
+        mainView.classList.remove("hidden");
+        progressTrack.classList.remove("hidden");
+      } else if (view === "results") {
+        resultsView.classList.remove("hidden");
+        progressTrack.classList.add("hidden");
+      } else if (view === "admin") {
+        adminView.classList.remove("hidden");
+        progressTrack.classList.add("hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Brutal-by-default Asshole Rating calculator (6 to 10 out of 10)
+    function calculateRating(answers) {
+      let total = 0;
+      for (const a of answers) {
+        if (a.choice === "A") {
+          total += 1.4;
+        } else if (a.choice === "B") {
+          total += 1.2;
+        } else {
+          // C: base 1.0, plus slight penalty if short/lazy (< 25 chars)
+          const len = (a.answerText || "").trim().length;
+          total += len < 25 ? 1.25 : 1.0;
+        }
+      }
+      const rounded = Math.round(total);
+      const clamped = Math.max(6, Math.min(10, rounded));
+      return {
+        rating: clamped,
+        verdict: VERDICTS[clamped] || VERDICTS[8]
+      };
+    }
+
+    // =========================================================================
+    // 4. FIREBASE INITIALIZATION (Strict Rules)
+    // =========================================================================
+    async function initFirebase() {
+      try {
+        appId = typeof __app_id !== "undefined" ? __app_id : "suns";
+        if (typeof __firebase_config === "undefined") {
+          console.warn("Firebase config missing; using in-memory fallback.");
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+      } catch (err) {
+        console.error("Firebase init error:", err);
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDER QUESTIONS & INTERACTIONS
+    // =========================================================================
+    function renderQuestions() {
+      questionsContainer.innerHTML = QUESTIONS.map((q) => {
+        const optsHtml = ["A", "B", "C"].map((letter) => `
+          <label
+            for="q${q.id}-${letter}"
+            data-qid="${q.id}"
+            data-letter="${letter}"
+            class="option-card flex items-start gap-4 p-4 sm:p-5 rounded-xl bg-obsidian/90 border border-hairline hover:border-bone/30 hover:bg-cardHover cursor-pointer select-none"
+          >
+            <input
+              type="radio"
+              id="q${q.id}-${letter}"
+              name="q${q.id}"
+              value="${letter}"
+              class="sr-only"
+            />
+            <span class="opt-letter shrink-0 font-mono text-xs w-6 h-6 rounded-full border border-hairline flex items-center justify-center text-boneMuted transition-colors mt-0.5">
+              ${letter}
+            </span>
+            <span class="text-sm sm:text-[15px] text-bone/90 leading-relaxed flex-1">
+              ${escapeHtml(q.options[letter])}
+            </span>
+          </label>
+        `).join("");
+
+        return `
+          <article id="card-q${q.id}" class="relative bg-card border border-hairline rounded-2xl p-6 sm:p-8 transition-colors overflow-hidden">
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <span class="font-serif italic text-5xl sm:text-6xl leading-none text-bone/25 select-none">${q.num}</span>
+              <span id="status-q${q.id}" class="font-mono text-[10px] tracking-[0.2em] uppercase text-boneMuted pt-2">Required</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl leading-snug text-bone mb-6">
+              ${escapeHtml(q.text)}
+            </h3>
+            <div class="space-y-3">
+              ${optsHtml}
+            </div>
+            <div id="custom-wrap-q${q.id}" class="hidden mt-4 animate-fade-up">
+              <textarea
+                id="custom-text-q${q.id}"
+                data-qid="${q.id}"
+                rows="3"
+                placeholder="Write your own answer..."
+                class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-bone/40 text-sm sm:text-[15px] text-bone placeholder:text-boneMuted/50 focus:outline-none focus:border-bone transition-colors resize-y"
+              ></textarea>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      questionsContainer.querySelectorAll("input[type='radio']").forEach((radio) => {
+        radio.addEventListener("change", (e) => {
+          const qid = Number(e.target.name.replace("q", ""));
+          handleSelect(qid, e.target.value);
+        });
+      });
+
+      questionsContainer.querySelectorAll("textarea").forEach((ta) => {
+        ta.addEventListener("input", (e) => {
+          customTexts[Number(e.target.dataset.qid)] = e.target.value;
+          updateProgress();
+        });
+      });
+    }
+
+    function handleSelect(qid, letter) {
+      selections[qid] = letter;
+      const card = document.getElementById(`card-q${qid}`);
+      card.classList.remove("error-shake");
+
+      card.querySelectorAll(".option-card").forEach((el) => {
+        const active = el.dataset.letter === letter;
+        el.classList.toggle("selected", active);
+        const badge = el.querySelector(".opt-letter");
+        if (active) {
+          badge.classList.add("bg-bone", "text-obsidian", "border-bone", "font-bold");
+          badge.classList.remove("text-boneMuted", "border-hairline");
+        } else {
+          badge.classList.remove("bg-bone", "text-obsidian", "border-bone", "font-bold");
+          badge.classList.add("text-boneMuted", "border-hairline");
+        }
+      });
+
+      const customWrap = document.getElementById(`custom-wrap-q${qid}`);
+      const customTa = document.getElementById(`custom-text-q${qid}`);
+      if (letter === "C") {
+        customWrap.classList.remove("hidden");
+        setTimeout(() => customTa.focus(), 60);
+      } else {
+        customWrap.classList.add("hidden");
+      }
+
+      formError.classList.add("hidden");
+      updateProgress();
+    }
+
+    function isAnswered(qid) {
+      const c = selections[qid];
+      if (!c) return false;
+      if (c === "C") return (customTexts[qid] || "").trim().length > 0;
+      return true;
+    }
+
+    function updateProgress() {
+      let done = 0;
+      QUESTIONS.forEach((q) => {
+        const st = document.getElementById(`status-q${q.id}`);
+        if (isAnswered(q.id)) {
+          done++;
+          st.textContent = "Recorded";
+          st.className = "font-mono text-[10px] tracking-[0.2em] uppercase text-bone pt-2";
+        } else if (selections[q.id] === "C") {
+          st.textContent = "Write answer";
+          st.className = "font-mono text-[10px] tracking-[0.2em] uppercase text-amber-300 pt-2";
+        } else {
+          st.textContent = "Required";
+          st.className = "font-mono text-[10px] tracking-[0.2em] uppercase text-boneMuted pt-2";
+        }
+      });
+
+      const pct = Math.round((done / QUESTIONS.length) * 100);
+      progressBar.style.width = `${pct}%`;
+      headerProgress.textContent = `${done} / ${QUESTIONS.length}`;
+      counterLabel.textContent = `${done} / ${QUESTIONS.length} Answered`;
+    }
+
+    beginBtn.addEventListener("click", () => {
+      questionsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    brandHomeBtn.addEventListener("click", () => {
+      switchView("main");
+    });
+
+    // =========================================================================
+    // 6. SUBMIT & RATING
+    // =========================================================================
+    qaForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      let missing = null;
+      for (const q of QUESTIONS) {
+        if (!isAnswered(q.id)) {
+          missing = q.id;
+          break;
+        }
+      }
+
+      if (missing !== null) {
+        const card = document.getElementById(`card-q${missing}`);
+        card.classList.remove("error-shake");
+        void card.offsetWidth;
+        card.classList.add("error-shake");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        formErrorText.textContent = selections[missing] === "C"
+          ? `Question 0${missing} requires your written answer.`
+          : `Question 0${missing} must be answered before submitting.`;
+        formError.classList.remove("hidden");
+        return;
+      }
+
+      const answers = QUESTIONS.map((q) => {
+        const choice = selections[q.id];
+        const answerText = choice === "C" ? (customTexts[q.id] || "").trim() : q.options[choice];
+        return {
+          id: q.id,
+          num: q.num,
+          question: q.text,
+          choice,
+          answerText
+        };
+      });
+
+      const { rating, verdict } = calculateRating(answers);
+      const clientTimestamp = new Date().toISOString();
+      const submission = { answers, rating, verdict, clientTimestamp };
+
+      submitBtn.disabled = true;
+      submitBtnText.textContent = "Recording...";
+      submitBtnIcon.classList.add("hidden");
+      submitSpinner.classList.remove("hidden");
+
+      try {
+        if (db && currentUser) {
+          const colRef = collection(db, "artifacts", appId, "public", "data", "submissions");
+          await addDoc(colRef, {
+            ...submission,
+            createdAt: serverTimestamp()
+          });
+        }
+
+        lastSubmitted = submission;
+        renderResults(submission);
+        switchView("results");
+        showToast("Responses recorded.");
+      } catch (err) {
+        console.error("Submission error:", err);
+        formErrorText.textContent = "Could not save responses. Please try again.";
+        formError.classList.remove("hidden");
+        showToast("Failed to save.", true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtnText.textContent = "SUBMIT & SEE RATING";
+        submitBtnIcon.classList.remove("hidden");
+        submitSpinner.classList.add("hidden");
+      }
+    });
+
+    function renderResults(sub) {
+      resultScoreEl.textContent = sub.rating;
+      resultVerdictEl.textContent = `"${sub.verdict}"`;
+      resultTranscriptEl.innerHTML = sub.answers.map((a) => `
+        <div class="p-4 sm:p-5 rounded-xl bg-card border border-hairline">
+          <p class="font-mono text-[10px] tracking-[0.16em] uppercase text-boneMuted mb-1.5">
+            ${escapeHtml(a.num)} &mdash; Choice ${escapeHtml(a.choice)}
+          </p>
+          <p class="text-xs text-boneMuted mb-2 leading-relaxed">${escapeHtml(a.question)}</p>
+          <p class="text-sm text-bone leading-relaxed">${escapeHtml(a.answerText)}</p>
+        </div>
+      `).join("");
+    }
+
+    copyResultsBtn.addEventListener("click", () => {
+      if (!lastSubmitted) return;
+      copyText(formatSubmissionText(lastSubmitted));
+    });
+
+    backToTopBtn.addEventListener("click", () => {
+      switchView("main");
+    });
+
+    // =========================================================================
+    // 7. PRIVATE ARCHIVE (PASSCODE: 2202)
+    // =========================================================================
+    function openPasscodeModal() {
+      passcodeInput.value = "";
+      passcodeError.classList.add("hidden");
+      passcodeModal.classList.remove("hidden");
+      setTimeout(() => passcodeInput.focus(), 60);
+    }
+
+    topArchiveBtn.addEventListener("click", openPasscodeModal);
+    footerArchiveBtn.addEventListener("click", openPasscodeModal);
+
+    closePasscodeBtn.addEventListener("click", () => passcodeModal.classList.add("hidden"));
+    passcodeModal.addEventListener("click", (e) => {
+      if (e.target === passcodeModal) passcodeModal.classList.add("hidden");
+    });
+
+    passcodeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (passcodeInput.value.trim() === ADMIN_PASSCODE) {
+        passcodeModal.classList.add("hidden");
+        switchView("admin");
+        subscribeSubmissions();
+      } else {
+        passcodeError.classList.remove("hidden");
+        passcodeInput.classList.add("error-shake");
+        setTimeout(() => passcodeInput.classList.remove("error-shake"), 350);
+      }
+    });
+
+    exitAdminBtn.addEventListener("click", () => {
+      if (unsubscribeSubmissions) {
+        unsubscribeSubmissions();
+        unsubscribeSubmissions = null;
+      }
+      switchView("main");
+    });
+
+    function subscribeSubmissions() {
+      adminLoading.classList.remove("hidden");
+      adminEmpty.classList.add("hidden");
+      responsesList.innerHTML = "";
+
+      if (!db || !currentUser) {
+        adminLoading.classList.add("hidden");
+        if (lastSubmitted) {
+          renderSubmissions([{ id: "local-session", ...lastSubmitted }]);
+        } else {
+          adminEmpty.classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (unsubscribeSubmissions) unsubscribeSubmissions();
+
+      const colRef = collection(db, "artifacts", appId, "public", "data", "submissions");
+      unsubscribeSubmissions = onSnapshot(
+        colRef,
+        (snapshot) => {
+          adminLoading.classList.add("hidden");
+          const items = [];
+          snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
+
+          // Sort newest first in memory
+          items.sort((a, b) => {
+            const ta = a.clientTimestamp ? new Date(a.clientTimestamp).getTime() : 0;
+            const tb = b.clientTimestamp ? new Date(b.clientTimestamp).getTime() : 0;
+            return tb - ta;
+          });
+
+          if (items.length === 0) {
+            adminEmpty.classList.remove("hidden");
+            responsesList.innerHTML = "";
+          } else {
+            adminEmpty.classList.add("hidden");
+            renderSubmissions(items);
+          }
+        },
+        (error) => {
+          console.error("Archive listener error:", error);
+          adminLoading.classList.add("hidden");
+          showToast("Error loading archive.", true);
+        }
+      );
+    }
+
+    function renderSubmissions(items) {
+      responsesList.innerHTML = items.map((sub, idx) => {
+        const dateStr = sub.clientTimestamp
+          ? new Date(sub.clientTimestamp).toLocaleString(undefined, {
+              dateStyle: "medium",
+              timeStyle: "short"
+            })
+          : "Unknown date";
+
+        const qaHtml = (sub.answers || []).map((a) => `
+          <div class="p-4 rounded-xl bg-obsidian border border-hairline">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-boneMuted">Question ${escapeHtml(a.num || "0" + a.id)}</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-bone/10 text-bone border border-bone/20">${escapeHtml(a.choice)}</span>
+            </div>
+            <p class="text-xs text-boneMuted mb-2 leading-relaxed">${escapeHtml(a.question)}</p>
+            <p class="text-sm text-bone leading-relaxed">${escapeHtml(a.answerText)}</p>
+          </div>
+        `).join("");
+
+        return `
+          <article class="bg-card border border-hairline rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-hairline">
+              <div class="flex items-center gap-5">
+                <div class="text-center pr-5 border-r border-hairline">
+                  <span class="font-serif italic text-4xl text-bone leading-none">${escapeHtml(sub.rating ?? "—")}</span>
+                  <span class="font-mono text-[10px] text-boneMuted block mt-0.5">/ 10</span>
+                </div>
+                <div>
+                  <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-boneMuted">Record #${items.length - idx}</p>
+                  <p class="font-mono text-xs text-bone mt-0.5">${escapeHtml(dateStr)}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-copy-id="${escapeHtml(sub.id)}"
+                  class="copy-sub-btn ghost-pill px-4 py-1.5 rounded-full font-mono text-[10px] tracking-[0.18em] uppercase text-bone"
+                >
+                  Copy
+                </button>
+                <button
+                  type="button"
+                  data-delete-id="${escapeHtml(sub.id)}"
+                  class="delete-sub-btn ghost-pill px-4 py-1.5 rounded-full font-mono text-[10px] tracking-[0.18em] uppercase text-rose-300 hover:border-rose-400/50"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+
+            <p class="font-serif italic text-lg sm:text-xl text-bone/90 mb-6">
+              "${escapeHtml(sub.verdict || "")}"
+            </p>
+
+            <div class="space-y-3">
+              ${qaHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      responsesList.querySelectorAll(".copy-sub-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = items.find((i) => i.id === btn.dataset.copyId);
+          if (target) copyText(formatSubmissionText(target));
+        });
+      });
+
+      responsesList.querySelectorAll(".delete-sub-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pendingDeleteId = btn.dataset.deleteId;
+          deleteModal.classList.remove("hidden");
+        });
+      });
+    }
+
+    cancelDeleteBtn.addEventListener("click", () => {
+      pendingDeleteId = null;
+      deleteModal.classList.add("hidden");
+    });
+
+    confirmDeleteBtn.addEventListener("click", async () => {
+      if (!pendingDeleteId) return;
+      const targetId = pendingDeleteId;
+      pendingDeleteId = null;
+      deleteModal.classList.add("hidden");
+
+      try {
+        if (db && currentUser && targetId !== "local-session") {
+          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "submissions", targetId));
+          showToast("Submission deleted.");
+        } else {
+          lastSubmitted = null;
+          responsesList.innerHTML = "";
+          adminEmpty.classList.remove("hidden");
+          showToast("Submission cleared.");
+        }
+      } catch (err) {
+        console.error("Delete error:", err);
+        showToast("Could not delete.", true);
+      }
+    });
+
+    // =========================================================================
+    // 8. BOOTSTRAP
+    // =========================================================================
+    renderQuestions();
+    updateProgress();
+    initFirebase();
+  </script>
+</body>
+</html>
